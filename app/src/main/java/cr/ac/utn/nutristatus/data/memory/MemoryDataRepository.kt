@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 class MemoryDataRepository private constructor() : AppointmentRepository, LocationRepository, NutritionalDiaryRepository {
 
     private val appointmentsFlow = MutableStateFlow<List<Appointment>>(emptyList())
+    private val entriesFlow = MutableStateFlow<List<NutritionalEntry>>(emptyList())
     private val diaryEntries = mutableListOf<NutritionalEntry>()
     private var clinicLocation: Location? = Location("1", "Main Clinic", "San Jose, Costa Rica")
 
@@ -54,26 +55,31 @@ class MemoryDataRepository private constructor() : AppointmentRepository, Locati
         return clinicLocation
     }
 
-    override fun addEntry(entry: NutritionalEntry): Boolean {
-        return diaryEntries.add(entry)
+    override fun observeEntries(): Flow<List<NutritionalEntry>> {
+        return entriesFlow.asStateFlow()
     }
 
-    override fun getEntries(): List<NutritionalEntry> {
+    override suspend fun getEntries(): List<NutritionalEntry> {
         return diaryEntries.toList()
     }
 
-    override fun updateEntry(entry: NutritionalEntry): Boolean {
+    override suspend fun insertEntry(entry: NutritionalEntry) {
+        diaryEntries.removeAll { it.id == entry.id }
+        diaryEntries.add(entry)
+        entriesFlow.value = diaryEntries.toList()
+    }
+
+    override suspend fun updateEntry(entry: NutritionalEntry) {
         val index = diaryEntries.indexOfFirst { it.id == entry.id }
-        return if (index != -1) {
+        if (index != -1) {
             diaryEntries[index] = entry
-            true
-        } else {
-            false
+            entriesFlow.value = diaryEntries.toList()
         }
     }
 
-    override fun deleteEntry(id: String): Boolean {
-        return diaryEntries.removeIf { it.id == id }
+    override suspend fun deleteEntry(id: String) {
+        diaryEntries.removeAll { it.id == id }
+        entriesFlow.value = diaryEntries.toList()
     }
 
     companion object {
