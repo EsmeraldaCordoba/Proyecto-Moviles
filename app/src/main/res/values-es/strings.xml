@@ -20,6 +20,10 @@
     <string name="title_clinics">Clínicas en tu área</string>
     <string name="desc_clinics">Encuentre la clínica más cercana a usted</string>
     <string name="toast_appointment_saved">¡Cita guardada exitosamente!</string>
+    <string name="toast_appointment_updated">¡Cita actualizada exitosamente!</string>
+    <string name="toast_appointment_deleted">¡Cita eliminada exitosamente!</string>
+    <string name="title_edit_appointment">Editar Cita</string>
+    <string name="btn_update_appointment">Actualizar Cita</string>
     <string name="toast_error_fields">Por favor complete todos los campos requeridos.</string>
     <string name="toast_cancel_warning">¿Está seguro que desea cancelar?</string>
     <string name="empty_appointments">No hay citas registradas aún.</string>
@@ -44,4 +48,40 @@
     <string name="dialog_delete_confirm_title">Confirmar Eliminación</string>
     <string name="dialog_delete_confirm_message">¿Está seguro que desea eliminar esta entrada?</string>
     <string name="btn_confirm">Confirmar</string>
+    <string-array name="specialties_array">
+        <item>Nutrición Deportiva</item>
+        <item>Control de Peso</item>
+        <item>Salud Hormonal</item>
+        <item>Nutrición Clínica</item>
+    </string-array>
+    <string-array name="doctors_array">
+        <item>Dr. Juan Pérez (Nutricionista Clínico)</item>
+        <item>Dra. María López (Nutricionista Deportiva)</item>
+        <item>Lic. Carlos Ruiz (Especialista en Salud Hormonal)</item>
+    </string-array>
+    <string-array name="doctor_1_times">
+        <item>08:00 AM</item>
+        <item>09:30 AM</item>
+        <item>11:00 AM</item>
+        <item>02:00 PM</item>
+    </string-array>
+    <string-array name="doctor_2_times">
+        <item>10:00 AM</item>
+        <item>01:00 PM</item>
+        <item>03:00 PM</item>
+        <item>04:30 PM</item>
+    </string-array>
+    <string-array name="doctor_3_times">
+        <item>09:00 AM</item>
+        <item>10:30 AM</item>
+        <item>02:30 PM</item>
+        <item>04:00 PM</item>
+    </string-array>
+    <string name="time_09_00">09:00 AM</string>
+    <string name="time_10_30">10:30 AM</string>
+    <string name="clinic_principal">Clínica Principal</string>
+    <string name="clinic_norte">Sucursal Norte</string>
+    <string name="clinic_display_format">%1$s - %2$s</string>
+    <string name="btn_open_map">Abrir en Google Maps</string>
+    <string name="default_patient_id">P001</string>
 </resources>
