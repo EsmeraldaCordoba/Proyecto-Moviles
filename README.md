@@ -25,3 +25,6 @@ NutriStatus es una aplicación móvil diseñada para facilitar la interacción e
 
 - Integración con API de backend.
 - Puntero exacto de la ubicación de la clínica, ya que es una clínica ficticia.
+
+(VIDEO DEL PROYECTO)-----------------------------------------------------------------------------------
+https://youtu.be/eue1CO5hDnE
