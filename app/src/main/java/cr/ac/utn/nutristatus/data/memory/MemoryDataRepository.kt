@@ -14,7 +14,7 @@ class MemoryDataRepository private constructor() : AppointmentRepository, Locati
 
     private val appointmentsFlow = MutableStateFlow<List<Appointment>>(emptyList())
     private val diaryEntries = mutableListOf<NutritionalEntry>()
-    private var clinicLocation: Location? = Location("1", "Clínica Principal", "San José, Costa Rica")
+    private var clinicLocation: Location? = Location("1", "Main Clinic", "San Jose, Costa Rica")
 
     override fun observeAppointments(): Flow<List<Appointment>> {
         return appointmentsFlow.asStateFlow()

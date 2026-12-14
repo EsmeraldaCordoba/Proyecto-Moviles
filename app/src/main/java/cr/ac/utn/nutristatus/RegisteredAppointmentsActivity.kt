@@ -1,5 +1,6 @@
 package cr.ac.utn.nutristatus
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
@@ -12,6 +13,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
@@ -76,6 +78,37 @@ class RegisteredAppointmentsActivity : AppCompatActivity() {
     private fun filterAndDisplay() {
         val filtered = viewModel.filterAppointments(currentSearchQuery, allAppointments)
         displayAppointments(filtered)
+    }
+
+    private fun showUpdateConfirmationDialog(appointment: Appointment) {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.dialog_update_confirm_title))
+            .setMessage(getString(R.string.dialog_update_confirm_message))
+            .setPositiveButton(getString(R.string.btn_confirm)) { _, _ ->
+                val intent = Intent(this, AppointmentActivity::class.java).apply {
+                    putExtra("EXTRA_APPOINTMENT_ID", appointment.id)
+                    putExtra("EXTRA_DOCTOR_NAME", appointment.doctorName)
+                    putExtra("EXTRA_DEPARTMENT", appointment.department)
+                    putExtra("EXTRA_REASON", appointment.reason)
+                    putExtra("EXTRA_DATE", appointment.date.time)
+                }
+                startActivity(intent)
+            }
+            .setNegativeButton(getString(R.string.btn_cancel), null)
+            .show()
+    }
+
+    private fun showDeleteConfirmationDialog(appointment: Appointment) {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.dialog_delete_confirm_title))
+            .setMessage(getString(R.string.dialog_delete_confirm_message))
+            .setPositiveButton(getString(R.string.btn_confirm)) { _, _ ->
+                viewModel.deleteAppointment(appointment.id) {
+                    Toast.makeText(this, getString(R.string.toast_appointment_deleted), Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton(getString(R.string.btn_cancel), null)
+            .show()
     }
 
     private fun displayAppointments(list: List<Appointment>) {
@@ -172,7 +205,54 @@ class RegisteredAppointmentsActivity : AppCompatActivity() {
             val tvClinic = TextView(this).apply {
                 text = getString(R.string.label_clinic_prefix) + " " + appointment.clinicName
                 textSize = 14f
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    setMargins(0, 0, 0, (8 * density).toInt())
+                }
             }
+
+            val actionRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            }
+
+            val btnEdit = Button(this).apply {
+                text = getString(R.string.btn_edit)
+                textSize = 12f
+                layoutParams = LinearLayout.LayoutParams(
+                    0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    1f
+                ).apply {
+                    setMargins(0, 0, (4 * density).toInt(), 0)
+                }
+                setOnClickListener {
+                    showUpdateConfirmationDialog(appointment)
+                }
+            }
+
+            val btnDelete = Button(this).apply {
+                text = getString(R.string.btn_delete)
+                textSize = 12f
+                layoutParams = LinearLayout.LayoutParams(
+                    0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    1f
+                ).apply {
+                    setMargins((4 * density).toInt(), 0, 0, 0)
+                }
+                setOnClickListener {
+                    showDeleteConfirmationDialog(appointment)
+                }
+            }
+
+            actionRow.addView(btnEdit)
+            actionRow.addView(btnDelete)
 
             if (appointment.status == AppointmentStatus.COMPLETED) {
                 val grayColor = Color.parseColor("#757575")
@@ -204,6 +284,7 @@ class RegisteredAppointmentsActivity : AppCompatActivity() {
             cardContent.addView(tvDepartment)
             cardContent.addView(tvDate)
             cardContent.addView(tvClinic)
+            cardContent.addView(actionRow)
 
             cardView.addView(cardContent)
             container.addView(cardView)

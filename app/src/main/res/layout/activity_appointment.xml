@@ -10,6 +10,7 @@
         android:padding="16dp">
 
         <TextView
+            android:id="@+id/tvAppointmentTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/title_book_appointment"
@@ -54,23 +55,11 @@
             android:layout_height="wrap_content"
             android:text="@string/label_time" />
 
-        <LinearLayout
+        <Spinner
+            android:id="@+id/spinnerTime"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="16dp">
-
-            <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="09:00 AM"
-                android:layout_marginEnd="8dp"/>
-
-            <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="10:30 AM" />
-        </LinearLayout>
+            android:layout_height="48dp"
+            android:layout_marginBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
