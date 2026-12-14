@@ -18,21 +18,36 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import cr.ac.utn.nutristatus.data.local.database.NutriStatusDatabase
+import cr.ac.utn.nutristatus.data.repository.RoomNutritionalDiaryRepository
 import cr.ac.utn.nutristatus.domain.model.NutritionalEntry
 import cr.ac.utn.nutristatus.util.DateFormatterUtil
 import cr.ac.utn.nutristatus.viewmodel.NutritionalDiaryViewModel
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
 import java.util.Date
 
 class NutritionalDiaryActivity : AppCompatActivity() {
 
-    private val viewModel = NutritionalDiaryViewModel()
+    private val viewModel: NutritionalDiaryViewModel by viewModels {
+        val database = NutriStatusDatabase.getDatabase(application)
+        val repository = RoomNutritionalDiaryRepository(database.nutritionalEntryDao())
+        NutritionalDiaryViewModel.Factory(repository)
+    }
+
     private lateinit var container: LinearLayout
     private lateinit var tvEmpty: TextView
     private lateinit var etSearch: EditText
+    private var allEntries: List<NutritionalEntry> = emptyList()
+    private var currentSearchQuery: String = ""
 
     private val takePhotoLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
@@ -66,15 +81,25 @@ class NutritionalDiaryActivity : AppCompatActivity() {
         etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                filterList(s.toString())
+                currentSearchQuery = s.toString()
+                filterAndDisplay()
             }
             override fun afterTextChanged(s: Editable?) {}
         })
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.entries.collectLatest { list ->
+                    allEntries = list
+                    filterAndDisplay()
+                }
+            }
+        }
     }
 
-    override fun onResume() {
-        super.onResume()
-        loadData()
+    private fun filterAndDisplay() {
+        val filtered = viewModel.filterEntries(currentSearchQuery, allEntries)
+        displayEntries(filtered)
     }
 
     private fun showImageSourceOptions() {
@@ -128,7 +153,6 @@ class NutritionalDiaryActivity : AppCompatActivity() {
                     timestamp = Date()
                 )
                 viewModel.addEntry(entry)
-                loadData()
             }
         }
         builder.setNegativeButton(getString(R.string.btn_cancel), null)
@@ -179,7 +203,6 @@ class NutritionalDiaryActivity : AppCompatActivity() {
             .setMessage(getString(R.string.dialog_update_confirm_message))
             .setPositiveButton(getString(R.string.btn_confirm)) { _, _ ->
                 viewModel.updateEntry(entry)
-                loadData()
             }
             .setNegativeButton(getString(R.string.btn_cancel), null)
             .show()
@@ -191,7 +214,6 @@ class NutritionalDiaryActivity : AppCompatActivity() {
             .setMessage(getString(R.string.dialog_delete_confirm_message))
             .setPositiveButton(getString(R.string.btn_confirm)) { _, _ ->
                 viewModel.deleteEntry(entry.id)
-                loadData()
             }
             .setNegativeButton(getString(R.string.btn_cancel), null)
             .show()
@@ -204,17 +226,6 @@ class NutritionalDiaryActivity : AppCompatActivity() {
         out.flush()
         out.close()
         return Uri.fromFile(file).toString()
-    }
-
-    private fun loadData() {
-        val query = if (::etSearch.isInitialized) etSearch.text.toString() else ""
-        val entries = viewModel.filterEntries(query)
-        displayEntries(entries)
-    }
-
-    private fun filterList(query: String) {
-        val filtered = viewModel.filterEntries(query)
-        displayEntries(filtered)
     }
 
     private fun displayEntries(list: List<NutritionalEntry>) {
