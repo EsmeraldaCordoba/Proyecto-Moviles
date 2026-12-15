@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">NutriStatus</string>
+    <string name="title_appointments">Registered Appointments</string>
     <string name="title_book_appointment">Book New Appointment</string>
     <string name="label_specialty">Required Specialty</string>
     <string name="label_doctor">Select Doctor</string>
@@ -7,11 +8,80 @@
     <string name="label_time">Available Times</string>
     <string name="label_reason">Reason for Consultation / Notes</string>
     <string name="btn_save_appointment">Save Appointment</string>
-
+    <string name="btn_date">Date</string>
+    <string name="btn_filters">Filters</string>
+    <string name="hint_search_appointments">Search appointments...</string>
+    <string name="status_confirmed">Confirmed</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_pending">Pending</string>
+    <string name="status_canceled">Canceled</string>
+    <string name="label_clinic_prefix">Clinic:</string>
+    <string name="label_date_prefix">Date:</string>
     <string name="title_clinics">Clinics in your area</string>
     <string name="desc_clinics">Find the nearest clinic to you</string>
-
     <string name="toast_appointment_saved">Appointment saved successfully!</string>
+    <string name="toast_appointment_updated">Appointment updated successfully!</string>
+    <string name="toast_appointment_deleted">Appointment deleted successfully!</string>
+    <string name="title_edit_appointment">Edit Appointment</string>
+    <string name="btn_update_appointment">Update Appointment</string>
     <string name="toast_error_fields">Please complete all required fields.</string>
     <string name="toast_cancel_warning">Are you sure you want to cancel?</string>
+    <string name="empty_appointments">No appointments registered yet.</string>
+    <string name="btn_view_appointments">View Appointments</string>
+    <string name="title_nutritional_diary">Nutritional Diary</string>
+    <string name="hint_search_diary">Search diary...</string>
+    <string name="btn_upload_photo">Upload Photo</string>
+    <string name="empty_diary">No diary entries added yet.</string>
+    <string name="dialog_select_image_source">Select Image Source</string>
+    <string name="option_camera">Camera</string>
+    <string name="option_gallery">Gallery</string>
+    <string name="dialog_add_entry_title">New Diary Entry</string>
+    <string name="hint_entry_title">Title</string>
+    <string name="hint_entry_description">Description</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Delete</string>
+    <string name="dialog_edit_entry_title">Edit Diary Entry</string>
+    <string name="dialog_update_confirm_title">Update Confirmation</string>
+    <string name="dialog_update_confirm_message">¿Está seguro que desea actualizar esta entrada?</string>
+    <string name="dialog_delete_confirm_title">Delete Confirmation</string>
+    <string name="dialog_delete_confirm_message">Are you sure you want to delete this entry?</string>
+    <string name="btn_confirm">Confirm</string>
+    <string-array name="specialties_array">
+        <item>Sports Nutrition</item>
+        <item>Weight Control</item>
+        <item>Hormonal Health</item>
+        <item>Clinical Nutrition</item>
+    </string-array>
+    <string-array name="doctors_array">
+        <item>Dr. Juan Pérez</item>
+        <item>Dra. María López</item>
+        <item>Lic. Carlos Ruiz</item>
+    </string-array>
+    <string-array name="doctor_1_times">
+        <item>08:00 AM</item>
+        <item>09:30 AM</item>
+        <item>11:00 AM</item>
+        <item>02:00 PM</item>
+    </string-array>
+    <string-array name="doctor_2_times">
+        <item>10:00 AM</item>
+        <item>01:00 PM</item>
+        <item>03:00 PM</item>
+        <item>04:30 PM</item>
+    </string-array>
+    <string-array name="doctor_3_times">
+        <item>09:00 AM</item>
+        <item>10:30 AM</item>
+        <item>02:30 PM</item>
+        <item>04:00 PM</item>
+    </string-array>
+    <string name="time_09_00">09:00 AM</string>
+    <string name="time_10_30">10:30 AM</string>
+    <string name="clinic_principal">Main Clinic</string>
+    <string name="clinic_norte">North Branch</string>
+    <string name="clinic_display_format">%1$s - %2$s</string>
+    <string name="btn_open_map">Open in Google Maps</string>
+    <string name="default_patient_id">P001</string>
 </resources>
